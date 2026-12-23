@@ -38,4 +38,3 @@ lint = "ruff check ."
 pre_format = "ruff check --fix"
 format = "ruff format ."
 pre_test = 'task lint'
-run = "fastapi dev ecommerce_api/main.py" 
