@@ -1,0 +1,41 @@
+[project]
+name = "python-review-for-fun-and-coding"
+version = "0.1.0"
+description = "It's all fun and games"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "termcolor>=3.4.0",
+]
+
+[project.scripts]
+python-review-for-fun-and-coding = "python_review_for_fun_and_coding:main"
+
+[build-system]
+requires = ["uv_build>=0.13.8,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "ruff>=0.15.16",
+    "taskipy>=1.14.1",
+]
+
+[tool.ruff]
+line-length = 88
+extend-exclude = ["build", "dist", ".venv", "migrations"]
+
+[tool.ruff.lint]
+preview = true
+select = ['I', 'F', 'E', 'W', 'PL', 'PT']
+
+[tool.ruff.format]
+preview = true
+quote-style = "single"
+
+[tool.taskipy.tasks]
+lint = "ruff check ."
+pre_format = "ruff check --fix"
+format = "ruff format ."
+pre_test = 'task lint'
+run = "fastapi dev ecommerce_api/main.py" 
