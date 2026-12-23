@@ -9,7 +9,7 @@ def exponent(base: int, exp: int) -> None:
     This function takes a base and a expoent as arguments.
     It returns the result of a exponential calculation.
     """
-    
+
     result = base
 
     for i in range(exp - 1):
