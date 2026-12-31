@@ -7,7 +7,8 @@ def find_max_number(number_list: list[Num]) -> float:
     largest_number = 0
 
     for number in number_list:
-        largest_number = max(largest_number, number)
+        if number > largest_number:  # noqa
+            largest_number = number
 
     return largest_number
 
